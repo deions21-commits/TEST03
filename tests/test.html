@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TODO テスト</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+      .test-page { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+      .test-page h1 { font-size: 22px; margin: 0 0 8px; }
+      #summary { font-weight: 700; padding: 10px 14px; border-radius: 10px; background: var(--surface-muted); }
+      #summary[data-status="pass"] { background: #e6f6ee; color: #17663f; }
+      #summary[data-status="fail"] { background: var(--danger-soft); color: var(--danger); }
+      #results { list-style: none; padding: 0; margin: 16px 0 0; font-size: 14px; }
+      #results li { padding: 4px 0; border-bottom: 1px solid var(--border); }
+      #results .fail { color: var(--danger); font-weight: 700; }
+      /* フォーカスのテストができるよう hidden にはせず画面外へ置く */
+      #fixture { position: absolute; left: -10000px; top: 0; width: 640px; }
+    </style>
+  </head>
+  <body>
+    <div class="test-page">
+      <h1>TODO アプリ テスト</h1>
+      <p id="summary">実行中…</p>
+      <ol id="results"></ol>
+    </div>
+    <div id="fixture" aria-hidden="true"></div>
+
+    <script src="../js/todo.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="runner.js"></script>
+    <script src="todo.test.js"></script>
+    <script src="app.test.js"></script>
+    <script>
+      TestRunner.run();
+    </script>
+  </body>
+</html>
