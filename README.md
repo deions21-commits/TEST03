@@ -47,10 +47,10 @@ tests/app.test.js   UI のテスト（実際の DOM を操作して確認）
 
 `tests/test.html` をブラウザで開くと全テストが実行され、結果が表示されます。
 
-コマンドラインで実行する場合（Windows / Microsoft Edge）:
+コマンドラインで実行する場合（Windows / Microsoft Edge、リポジトリのルートで実行）:
 
 ```sh
 "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu \
   --user-data-dir="$TEMP/todo-test-profile" \
-  --dump-dom "file:///C:/Claude%20Work/TEST03/tests/test.html" | grep -o '<p id="summary"[^<]*'
+  --dump-dom "file:///$(pwd -W)/tests/test.html" | grep -o '<p id="summary"[^<]*'
 ```
